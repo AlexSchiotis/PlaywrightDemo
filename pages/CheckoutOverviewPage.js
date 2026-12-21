@@ -1,4 +1,4 @@
-import { BasePage } from './BasePage.js';
+import { BasePage, parsePrice } from './BasePage.js';
 import { Header } from './components/Header.js';
 
 /** Checkout step two: order summary with prices, tax and total. */
@@ -8,14 +8,21 @@ export class CheckoutOverviewPage extends BasePage {
     super(page, '/checkout-step-two.html');
     this.header = new Header(page);
 
-    this.items = page.getByTestId('inventory-item');
-    this.itemNames = page.getByTestId('inventory-item-name');
-    this.itemPrices = page.getByTestId('inventory-item-price');
+    // Scoped to the summary container: the cart page uses the same item
+    // test ids, so unscoped locators could match it during navigation.
+    this.container = page.getByTestId('checkout-summary-container');
+    this.items = this.container.getByTestId('inventory-item');
+    this.itemNames = this.container.getByTestId('inventory-item-name');
+    this.itemPrices = this.container.getByTestId('inventory-item-price');
     this.subtotalLabel = page.getByTestId('subtotal-label');
     this.taxLabel = page.getByTestId('tax-label');
     this.totalLabel = page.getByTestId('total-label');
     this.finishButton = page.getByTestId('finish');
     this.cancelButton = page.getByTestId('cancel');
+  }
+
+  itemByName(name) {
+    return this.itemCardByName(this.items, name);
   }
 
   async finish() {
@@ -27,31 +34,33 @@ export class CheckoutOverviewPage extends BasePage {
   }
 
   /**
-   * Waits for the overview page first: the cart and products pages use the
-   * same price element, and allTextContents() does not wait.
+   * Prices of every item in the summary. Waits for the page first, since
+   * allTextContents() reads immediately.
    * @returns {Promise<number[]>}
    */
   async getItemPrices() {
-    await this.finishButton.waitFor();
+    await this.container.waitFor();
     const texts = await this.itemPrices.allTextContents();
-    return texts.map((text) => Number(text.replace('$', '')));
+    return texts.map(parsePrice);
   }
 
-  /** Reads the number from a label such as "Item total: $29.99". */
-  async #readAmount(locator) {
-    const text = await locator.textContent();
-    return Number(text.split('$')[1]);
+  /** The price of one product as shown in the summary. */
+  async getPrice(name) {
+    return parsePrice(await this.itemByName(name).getByTestId('inventory-item-price').textContent());
   }
 
+  /** "Item total: $37.98" -> 37.98 */
   async getSubtotal() {
-    return this.#readAmount(this.subtotalLabel);
+    return parsePrice(await this.subtotalLabel.textContent());
   }
 
+  /** "Tax: $3.04" -> 3.04 */
   async getTax() {
-    return this.#readAmount(this.taxLabel);
+    return parsePrice(await this.taxLabel.textContent());
   }
 
+  /** "Total: $41.02" -> 41.02 */
   async getTotal() {
-    return this.#readAmount(this.totalLabel);
+    return parsePrice(await this.totalLabel.textContent());
   }
 }

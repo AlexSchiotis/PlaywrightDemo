@@ -1,4 +1,4 @@
-import { BasePage } from './BasePage.js';
+import { BasePage, exactText, parsePrice } from './BasePage.js';
 import { Header } from './components/Header.js';
 
 export class InventoryPage extends BasePage {
@@ -13,9 +13,9 @@ export class InventoryPage extends BasePage {
     this.sortDropdown = page.getByTestId('product-sort-container');
   }
 
-  /** The product card whose text contains this product name. */
+  /** The product card whose name is exactly this. */
   itemByName(name) {
-    return this.items.filter({ hasText: name });
+    return this.itemCardByName(this.items, name);
   }
 
   async addToCart(name) {
@@ -28,7 +28,7 @@ export class InventoryPage extends BasePage {
 
   /** Opens the product's detail page. */
   async openItem(name) {
-    await this.itemNames.filter({ hasText: name }).click();
+    await this.itemNames.filter({ hasText: exactText(name) }).click();
   }
 
   /** @param {string} option  a value from sortOptions in data/testData.js */
@@ -46,6 +46,12 @@ export class InventoryPage extends BasePage {
   async getItemPrices() {
     await this.sortDropdown.waitFor();
     const texts = await this.itemPrices.allTextContents();
-    return texts.map((text) => Number(text.replace('$', '')));
+    return texts.map(parsePrice);
+  }
+
+  /** The price of one product as shown on its card. */
+  async getPrice(name) {
+    await this.sortDropdown.waitFor();
+    return parsePrice(await this.itemByName(name).getByTestId('inventory-item-price').textContent());
   }
 }
