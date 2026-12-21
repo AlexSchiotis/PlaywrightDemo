@@ -1,0 +1,24 @@
+{
+  "name": "saucedemo-playwright",
+  "version": "1.0.0",
+  "description": "End-to-end tests for https://www.saucedemo.com using Playwright",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:auth": "playwright test tests/auth",
+    "test:access-control": "playwright test tests/access-control",
+    "test:checkout": "playwright test tests/checkout",
+    "test:resilience": "playwright test tests/resilience",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "dotenv": "^18.0.10"
+  }
+}
