@@ -72,7 +72,7 @@ Severity is judged as if this were a real shop:
 
 | # | Issue | Severity | Covered by |
 | --- | --- | --- | --- |
-| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | Login can be bypassed: setting the cookie `session-username=standard_user` by hand opens the shop without a password | Critical | Found manually; no test yet |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | Login can be bypassed: setting the cookie `session-username=standard_user` by hand opens the shop without a password | Critical | `access-control/forged-session.spec.js` |
 | [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | The checkout overview opens without customer details, and **Finish** completes the order | High | `access-control/checkout-step-skipping.spec.js` |
 | [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | An empty cart can be checked out: the order completes with a $0.00 total | High | Found manually; test planned (`checkout/empty-cart.spec.js`) |
 | [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | After logout, the next user on the same browser sees the previous user's cart | High | `access-control/cart-after-logout.spec.js` |

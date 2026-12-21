@@ -28,6 +28,15 @@ export class AuthFlow {
     ).toHaveText('Products');
   }
 
+  // Writes the session cookie by hand, skipping the login form and the password.
+  async forgeSessionCookie(userKey) {
+    const { username } = getUser(userKey);
+    await this.loginPage.open();
+    await this.loginPage.page
+      .context()
+      .addCookies([{ name: sessionCookieName, value: username, url: this.loginPage.page.url() }]);
+  }
+
   async getSessionCookie() {
     const cookies = await this.loginPage.page.context().cookies();
     return cookies.find((c) => c.name === sessionCookieName);
