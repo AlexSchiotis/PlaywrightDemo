@@ -1,5 +1,5 @@
 {
-  "name": "saucedemo-playwright",
+  "name": "qa-automation-playwright",
   "version": "1.0.0",
   "description": "End-to-end tests for https://www.saucedemo.com using Playwright",
   "private": true,

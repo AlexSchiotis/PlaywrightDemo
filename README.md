@@ -8,7 +8,7 @@ where its results can't be trusted. For how to write tests in this project, see
 [docs/writing-tests.md](docs/writing-tests.md). For which tests cover which risk, see
 [docs/test-plan.md](docs/test-plan.md).
 
-**Latest report:** https://alexschiotis.github.io/PlaywrightDemo/ (updated after every run on `main`)
+**Latest report:** https://alexschiotis.github.io/qa-automation-playwright/ (updated after every run on `main`)
 
 ## Scope
 
@@ -72,13 +72,13 @@ Severity is judged as if this were a real shop:
 
 | # | Issue | Severity | Covered by |
 | --- | --- | --- | --- |
-| [#TBD](https://github.com/AlexSchiotis/PlaywrightDemo/issues) | Login can be bypassed: setting the cookie `session-username=standard_user` by hand opens the shop without a password | Critical | Found manually; no test yet |
-| [#TBD](https://github.com/AlexSchiotis/PlaywrightDemo/issues) | The checkout overview opens without customer details, and **Finish** completes the order | High | `access-control/checkout-step-skipping.spec.js` |
-| [#TBD](https://github.com/AlexSchiotis/PlaywrightDemo/issues) | An empty cart can be checked out: the order completes with a $0.00 total | High | Found manually; test planned (`checkout/empty-cart.spec.js`) |
-| [#TBD](https://github.com/AlexSchiotis/PlaywrightDemo/issues) | After logout, the next user on the same browser sees the previous user's cart | High | `access-control/cart-after-logout.spec.js` |
-| [#TBD](https://github.com/AlexSchiotis/PlaywrightDemo/issues) | The order confirmation page opens without any order being placed | Medium | `access-control/checkout-step-skipping.spec.js` |
-| [#TBD](https://github.com/AlexSchiotis/PlaywrightDemo/issues) | A refused (locked-out) login still creates a session cookie, though access stays refused | Low | `access-control/locked-out.spec.js` |
-| [#TBD](https://github.com/AlexSchiotis/PlaywrightDemo/issues) | On WebKit, after a page is opened directly, the side menu sometimes reports itself open while it is hidden | Low | Not detected: the tests work around it (see [Known limitations](#known-limitations)) |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | Login can be bypassed: setting the cookie `session-username=standard_user` by hand opens the shop without a password | Critical | Found manually; no test yet |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | The checkout overview opens without customer details, and **Finish** completes the order | High | `access-control/checkout-step-skipping.spec.js` |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | An empty cart can be checked out: the order completes with a $0.00 total | High | Found manually; test planned (`checkout/empty-cart.spec.js`) |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | After logout, the next user on the same browser sees the previous user's cart | High | `access-control/cart-after-logout.spec.js` |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | The order confirmation page opens without any order being placed | Medium | `access-control/checkout-step-skipping.spec.js` |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | A refused (locked-out) login still creates a session cookie, though access stays refused | Low | `access-control/locked-out.spec.js` |
+| [#TBD](https://github.com/AlexSchiotis/qa-automation-playwright/issues) | On WebKit, after a page is opened directly, the side menu sometimes reports itself open while it is hidden | Low | Not detected: the tests work around it (see [Known limitations](#known-limitations)) |
 
 ## Running the tests
 
