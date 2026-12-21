@@ -22,12 +22,13 @@ where its results can't be trusted. For how to write tests in this project, see
 - **Checkout validation:** each required field on the customer form.
 - **Prices and totals:** that a product's price is the same on every page, and that the
   subtotal, tax and total add up.
+- **Sorting:** each sort option on the products page, checked against the names and prices
+  actually shown.
 - **Accessibility:** an automated WCAG 2.1 and 2.2 AA scan of the login, products, cart,
   checkout and confirmation pages.
 - **Cross-browser:** every test runs on all three browser engines.
 
-**Planned, not yet written:** product sorting, and the deliberately broken test accounts (slow
-and faulty users).
+**Planned, not yet written:** the deliberately broken test accounts (slow and faulty users).
 
 ### Deliberately excluded
 
@@ -52,7 +53,7 @@ The most expensive failures are tested first and most thoroughly:
 3. **Authentication.** It has a high impact but little logic, so a small set of tests covers it.
 4. **Validation.** Missing details produce bad orders, but they are easy to spot and fix.
 5. **Accessibility, browsing, resilience.** These matter but cost less when they fail. Each key
-   page gets one automated accessibility scan; browsing and resilience are planned next.
+   page gets one automated accessibility scan, each sort option one test; resilience is planned next.
 
 Within each area, a test is one scenario with its own name. When a test fails, the report shows
 which product, page or field is affected without anyone having to read the test's code.
@@ -96,7 +97,7 @@ npm test                # all tests, all browsers
 | --- | --- |
 | `npm run test:smoke` | The smoke tests only, about a minute |
 | `npm run test:regression` | Everything except the smoke tests |
-| `npm run test:auth` (also `:access-control`, `:checkout`, `:a11y`) | One risk area |
+| `npm run test:auth` (also `:access-control`, `:checkout`, `:inventory`, `:a11y`) | One risk area |
 | `npm run test:chromium` (also `:firefox`, `:webkit`) | One browser |
 | `npm run test:ui` | Playwright's interactive mode, for debugging |
 | `npm run report` | Opens the last HTML report |

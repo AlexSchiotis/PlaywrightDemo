@@ -44,6 +44,13 @@ export class InventoryPage extends BasePage {
     return texts.map(parsePrice);
   }
 
+  // Name and price of each product, in the order shown.
+  async getItems() {
+    const names = await this.getItemNames();
+    const prices = await this.getItemPrices();
+    return names.map((name, i) => ({ name, price: prices[i] }));
+  }
+
   async getPrice(name) {
     await this.sortDropdown.waitFor();
     return parsePrice(await this.itemByName(name).getByTestId('inventory-item-price').textContent());
