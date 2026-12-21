@@ -4,7 +4,7 @@ import { messages, protectedPages } from '../../data/testData.js';
 
 test.use({ storageState: loggedOutState });
 
-test.describe('Locked-out account', () => {
+test.describe('Locked-out account', { tag: '@regression' }, () => {
   test.beforeEach(async ({ authFlow, loginPage }) => {
     await authFlow.loginAs('lockedOut');
     await expect(loginPage.errorMessage).toBeVisible();

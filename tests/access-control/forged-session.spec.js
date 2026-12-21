@@ -4,7 +4,7 @@ import { messages } from '../../data/testData.js';
 
 test.use({ storageState: loggedOutState });
 
-test.describe('Forged session cookie', () => {
+test.describe('Forged session cookie', { tag: '@regression' }, () => {
   // Known defect (#2): the cookie alone is trusted, so no password is needed.
   test.fail(
     'a hand-made session cookie does not log the user in',

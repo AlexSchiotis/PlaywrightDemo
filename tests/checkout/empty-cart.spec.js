@@ -4,7 +4,7 @@ import { products, customer } from '../../data/testData.js';
 const issue = { type: 'issue', description: 'https://github.com/AlexSchiotis/qa-automation-playwright/issues/1' };
 
 // Known defect (#1): checkout never checks that the cart has items, so an empty order goes through.
-test.describe('Empty cart checkout', () => {
+test.describe('Empty cart checkout', { tag: '@regression' }, () => {
   test.beforeEach(async ({ authFlow }) => {
     await authFlow.openInventoryLoggedIn();
   });

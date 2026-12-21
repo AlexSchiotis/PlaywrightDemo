@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/test.js';
 import { products } from '../../data/testData.js';
 
 // The cart is kept in localStorage, not per user, and logout doesn't clear it.
-test.describe('Cart after logout', () => {
+test.describe('Cart after logout', { tag: '@regression' }, () => {
   test.beforeEach(async ({ authFlow, inventoryPage }) => {
     await authFlow.openInventoryLoggedIn();
     await inventoryPage.addToCart(products.backpack);

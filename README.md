@@ -8,7 +8,7 @@ where its results can't be trusted. For how to write tests in this project, see
 [docs/writing-tests.md](docs/writing-tests.md). For which tests cover which risk, see
 [docs/test-plan.md](docs/test-plan.md).
 
-**Latest report:** https://alexschiotis.github.io/qa-automation-playwright/ (updated after every run on `main`)
+**Latest report:** https://alexschiotis.github.io/qa-automation-playwright/ (updated by every full run on `main`: nightly, or started by hand)
 
 ## Scope
 
@@ -25,8 +25,7 @@ where its results can't be trusted. For how to write tests in this project, see
 - **Cross-browser:** every test runs on all three browser engines.
 
 **Planned, not yet written:** accessibility scans (WCAG 2.1 and 2.2 AA),
-product sorting, the deliberately broken test accounts (slow and faulty users), and `@smoke` /
-`@regression` tags with a run strategy built on them.
+product sorting, and the deliberately broken test accounts (slow and faulty users).
 
 ### Deliberately excluded
 
@@ -93,6 +92,8 @@ npm test                # all tests, all browsers
 
 | Command | Runs |
 | --- | --- |
+| `npm run test:smoke` | The smoke tests only, about a minute |
+| `npm run test:regression` | Everything except the smoke tests |
 | `npm run test:auth` (also `:access-control`, `:checkout`) | One risk area |
 | `npm run test:chromium` (also `:firefox`, `:webkit`) | One browser |
 | `npm run test:ui` | Playwright's interactive mode, for debugging |
@@ -100,14 +101,34 @@ npm test                # all tests, all browsers
 
 ### In CI
 
-GitHub Actions runs the suite on every push and pull request to `main`. It can also be started
-by hand from the Actions tab.
+Every test is tagged either `@smoke` or `@regression`. The smoke set is five tests per browser:
+logging in, logging out, one protected page, the product-list check and one full purchase. If
+any of them fails, the shop is broken. Everything else, including the known-defect tests, is
+`@regression`.
+
+| Trigger | Runs | Why |
+| --- | --- | --- |
+| Push to `main` | `@smoke` | Fast feedback that the main paths still work |
+| Pull request to `main` | Everything | Nothing is merged without the full suite |
+| Nightly (03:00 UTC) | Everything | Catches changes on the live site, which we don't control |
+| Started by hand from the Actions tab | Everything | Re-checking, and refreshing the published report |
+
+The full suite is run without any `--grep`, not as `@smoke|@regression`, so a test someone forgot
+to tag still runs.
 
 - Each browser runs as its own job. If one browser fails, the others still finish.
 - Each job uploads its own HTML report. A final job merges them into one report.
-- On `main`, the merged report is published to the URL at the top of this page and linked in
-  the run's summary.
+- Full runs on `main` (nightly or by hand) publish the merged report to the URL at the top of
+  this page and link it in the run's summary. Smoke runs don't, so the public report always
+  covers the whole suite.
 - Test credentials come from a repository secret named `ENV_FILE`. They are never in the code.
+
+### How tags combine with browsers
+
+`--grep` picks tests by title, and a test's tags count as part of its title. `--project` picks
+browsers. The two filters are independent, so `--grep @smoke --project=firefox` runs the smoke
+tests on Firefox only. The login setup has no tag, but it still runs: a project another project
+depends on always runs in full, whatever `--grep` says.
 
 ### A note on retries
 

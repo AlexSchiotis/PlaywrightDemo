@@ -1,9 +1,9 @@
 import { test, expect } from '../../fixtures/test.js';
-import { allProducts, customer, messages } from '../../data/testData.js';
+import { allProducts, customer, messages, products } from '../../data/testData.js';
 
 test.describe('Purchase flow', () => {
   // The loop below can only use the static product list, so check it against the live shop.
-  test('product list in testData matches the live inventory', async ({ authFlow, inventoryPage }) => {
+  test('product list in testData matches the live inventory', { tag: '@smoke' }, async ({ authFlow, inventoryPage }) => {
     await authFlow.openInventoryLoggedIn();
 
     const liveNames = await inventoryPage.getItemNames();
@@ -14,7 +14,9 @@ test.describe('Purchase flow', () => {
   });
 
   for (const product of allProducts) {
-    test(`purchase: ${product}`, async ({
+    const tag = product === products.backpack ? '@smoke' : '@regression';
+
+    test(`purchase: ${product}`, { tag }, async ({
       authFlow,
       inventoryPage,
       cartPage,

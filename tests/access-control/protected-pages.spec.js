@@ -6,7 +6,10 @@ test.use({ storageState: loggedOutState });
 
 test.describe('Protected pages without login', () => {
   for (const { name, url, path } of protectedPages) {
-    test(`${name} page redirects to login`, async ({ page, loginPage }) => {
+    // One page is enough for smoke; the others go through the same redirect.
+    const tag = name === 'products' ? '@smoke' : '@regression';
+
+    test(`${name} page redirects to login`, { tag }, async ({ page, loginPage }) => {
       await page.goto(url);
 
       await expect(page).toHaveURL(/saucedemo\.com\/$/);

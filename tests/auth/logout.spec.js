@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/test.js';
 
-test.describe('Logout', () => {
+test.describe('Logout', { tag: '@smoke' }, () => {
   test('logout returns to the login page', async ({ authFlow, loginPage }) => {
     await authFlow.openInventoryLoggedIn();
 

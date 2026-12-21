@@ -7,7 +7,7 @@ const missingFieldCases = [
   { field: 'postalCode', label: 'postal code', message: messages.postalCodeRequired },
 ];
 
-test.describe('Checkout form validation', () => {
+test.describe('Checkout form validation', { tag: '@regression' }, () => {
   test.beforeEach(async ({ authFlow, inventoryPage, cartPage, checkoutInfoPage }) => {
     await authFlow.openInventoryLoggedIn();
     await inventoryPage.addToCart(products.backpack);

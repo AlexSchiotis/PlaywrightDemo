@@ -8,7 +8,7 @@ const carts = [
   { name: 'every product', items: allProducts },
 ];
 
-test.describe('Checkout totals', () => {
+test.describe('Checkout totals', { tag: '@regression' }, () => {
   test.beforeEach(async ({ authFlow }) => {
     await authFlow.openInventoryLoggedIn();
   });

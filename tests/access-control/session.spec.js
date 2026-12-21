@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/test.js';
 import { messages, sessionCookieName } from '../../data/testData.js';
 
-test.describe('Session', () => {
+test.describe('Session', { tag: '@regression' }, () => {
   test('saved session contains the session cookie', async ({ authFlow }) => {
     expect(await authFlow.getSessionCookie()).toBeDefined();
   });

@@ -5,7 +5,13 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '0 3 * * *'
   workflow_dispatch:
+
+# Pushes run the smoke tests only. Pull requests, the nightly run and manual runs run everything.
+env:
+  SMOKE_ONLY: ${{ github.event_name == 'push' }}
 
 jobs:
   test:
@@ -41,7 +47,12 @@ jobs:
       - name: Run Playwright tests
         env:
           BLOB_NAME: ${{ matrix.browser }}
-        run: npx playwright test --project=${{ matrix.browser }}
+        run: |
+          if [ "$SMOKE_ONLY" = "true" ]; then
+            npx playwright test --project=${{ matrix.browser }} --grep @smoke
+          else
+            npx playwright test --project=${{ matrix.browser }}
+          fi
 
       - name: Upload HTML report
         uses: actions/upload-artifact@v7
@@ -93,8 +104,9 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
+      # Only full runs are published, so the public report never shows just the smoke tests.
       - name: Package report for GitHub Pages
-        if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: playwright-report/
@@ -104,7 +116,7 @@ jobs:
   deploy-report:
     name: publish report
     needs: merge-reports
-    if: ${{ !cancelled() && needs.merge-reports.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    if: ${{ !cancelled() && needs.merge-reports.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

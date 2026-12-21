@@ -4,7 +4,7 @@ import { messages } from '../../data/testData.js';
 
 test.use({ storageState: loggedOutState });
 
-test.describe('Login errors', () => {
+test.describe('Login errors', { tag: '@regression' }, () => {
   test.beforeEach(async ({ loginPage }) => {
     await loginPage.open();
   });

@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/test.js';
 import { products } from '../../data/testData.js';
 
-test.describe('Skipping checkout steps', () => {
+test.describe('Skipping checkout steps', { tag: '@regression' }, () => {
   test.beforeEach(async ({ authFlow, inventoryPage }) => {
     await authFlow.openInventoryLoggedIn();
     await inventoryPage.addToCart(products.backpack);
