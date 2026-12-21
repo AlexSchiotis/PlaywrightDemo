@@ -16,7 +16,8 @@ env:
 jobs:
   test:
     name: ${{ matrix.browser }}
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where installing browser dependencies fails.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -75,7 +76,7 @@ jobs:
     needs: test
     # Also after failures: that's when the report is needed most.
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
 
@@ -117,7 +118,7 @@ jobs:
     name: publish report
     needs: merge-reports
     if: ${{ !cancelled() && needs.merge-reports.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
