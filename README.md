@@ -24,7 +24,7 @@ where its results can't be trusted. For how to write tests in this project, see
   subtotal, tax and total add up.
 - **Cross-browser:** every test runs on all three browser engines.
 
-**Planned, not yet written:** an empty-cart checkout test, accessibility scans (WCAG 2.1 and 2.2 AA),
+**Planned, not yet written:** accessibility scans (WCAG 2.1 and 2.2 AA),
 product sorting, the deliberately broken test accounts (slow and faulty users), and `@smoke` /
 `@regression` tags with a run strategy built on them.
 
@@ -72,7 +72,7 @@ Severity is judged as if this were a real shop:
 
 | # | Issue | Severity | Covered by |
 | --- | --- | --- | --- |
-| [#1](https://github.com/AlexSchiotis/qa-automation-playwright/issues/1) | An empty cart can be checked out: the order completes with a $0.00 total | High | Found manually; test planned (`checkout/empty-cart.spec.js`) |
+| [#1](https://github.com/AlexSchiotis/qa-automation-playwright/issues/1) | An empty cart can be checked out: the order completes with a $0.00 total | High | `checkout/empty-cart.spec.js` |
 | [#2](https://github.com/AlexSchiotis/qa-automation-playwright/issues/2) | Login can be bypassed: setting the cookie `session-username=standard_user` by hand opens the shop without a password | Critical | `access-control/forged-session.spec.js` |
 | [#3](https://github.com/AlexSchiotis/qa-automation-playwright/issues/3) | The checkout overview opens without customer details, and **Finish** completes the order | High | `access-control/checkout-step-skipping.spec.js` |
 | [#4](https://github.com/AlexSchiotis/qa-automation-playwright/issues/4) | After logout, the next user on the same browser sees the previous user's cart | High | `access-control/cart-after-logout.spec.js` |
