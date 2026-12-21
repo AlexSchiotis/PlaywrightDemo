@@ -8,10 +8,10 @@ test.describe('Skipping checkout steps', () => {
     await expect(inventoryPage.header.cartBadge).toHaveText('1');
   });
 
-  // Known defect (#TBD): the overview opens without customer info, and Finish completes the order.
+  // Known defect (#3): the overview opens without customer info, and Finish completes the order.
   test.fail(
     'opening the overview without customer info sends the user back to step one',
-    { annotation: { type: 'issue', description: '#TBD: checkout overview reachable without customer info' } },
+    { annotation: { type: 'issue', description: 'https://github.com/AlexSchiotis/qa-automation-playwright/issues/3' } },
     async ({ checkoutOverviewPage, checkoutInfoPage }) => {
       await checkoutOverviewPage.open();
 
@@ -19,10 +19,10 @@ test.describe('Skipping checkout steps', () => {
     },
   );
 
-  // Known defect (#TBD): the confirmation shows although nothing was ordered (the cart is untouched).
+  // Known defect (#5): the confirmation shows although nothing was ordered (the cart is untouched).
   test.fail(
     'opening the confirmation page without finishing shows no confirmation',
-    { annotation: { type: 'issue', description: '#TBD: order confirmation reachable without an order' } },
+    { annotation: { type: 'issue', description: 'https://github.com/AlexSchiotis/qa-automation-playwright/issues/5' } },
     async ({ checkoutCompletePage }) => {
       await checkoutCompletePage.open();
 

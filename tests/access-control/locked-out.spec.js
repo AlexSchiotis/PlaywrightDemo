@@ -25,10 +25,10 @@ test.describe('Locked-out account', () => {
     });
   }
 
-  // Known defect (#TBD): the refused login still sets session-username=locked_out_user.
+  // Known defect (#6): the refused login still sets session-username=locked_out_user.
   test.fail(
     'refused login does not create a session cookie',
-    { annotation: { type: 'issue', description: '#TBD: refused login sets a session cookie' } },
+    { annotation: { type: 'issue', description: 'https://github.com/AlexSchiotis/qa-automation-playwright/issues/6' } },
     async ({ authFlow }) => {
       expect(await authFlow.getSessionCookie()).toBeUndefined();
     },

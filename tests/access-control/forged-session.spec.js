@@ -5,10 +5,10 @@ import { messages } from '../../data/testData.js';
 test.use({ storageState: loggedOutState });
 
 test.describe('Forged session cookie', () => {
-  // Known defect (#TBD): the cookie alone is trusted, so no password is needed.
+  // Known defect (#2): the cookie alone is trusted, so no password is needed.
   test.fail(
     'a hand-made session cookie does not log the user in',
-    { annotation: { type: 'issue', description: '#TBD: login bypass with a forged session cookie' } },
+    { annotation: { type: 'issue', description: 'https://github.com/AlexSchiotis/qa-automation-playwright/issues/2' } },
     async ({ authFlow, inventoryPage, loginPage, page }) => {
       await authFlow.forgeSessionCookie('standard');
 

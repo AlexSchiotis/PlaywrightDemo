@@ -20,10 +20,10 @@ test.describe('Cart after logout', () => {
     await expect(cartPage.itemNames).toHaveText([products.backpack, products.onesie]);
   });
 
-  // Known defect (#TBD): the next user on the same browser sees the previous user's cart.
+  // Known defect (#4): the next user on the same browser sees the previous user's cart.
   test.fail(
     "a different user does not see the previous user's cart",
-    { annotation: { type: 'issue', description: '#TBD: cart leaks to the next user after logout' } },
+    { annotation: { type: 'issue', description: 'https://github.com/AlexSchiotis/qa-automation-playwright/issues/4' } },
     async ({ authFlow, inventoryPage, cartPage }) => {
       await authFlow.loginAndWaitForInventory('visual');
       await inventoryPage.header.openCart();
