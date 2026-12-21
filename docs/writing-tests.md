@@ -1,4 +1,4 @@
-# saucedemo.com Playwright tests
+# Writing and running tests
 
 End-to-end tests for https://www.saucedemo.com, run on Chromium, Firefox and WebKit.
 
