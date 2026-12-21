@@ -41,11 +41,15 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps ${{ matrix.browser }}
 
-      # CI is set by GitHub Actions, which turns on forbidOnly, retries
-      # and a single worker in playwright.config.ts.
+      # CI is set by GitHub Actions, which turns on forbidOnly, retries,
+      # a single worker and the blob reporter in playwright.config.ts.
+      # BLOB_NAME gives this job's blob report its own file name.
       - name: Run Playwright tests
+        env:
+          BLOB_NAME: ${{ matrix.browser }}
         run: npx playwright test --project=${{ matrix.browser }}
 
+      # This browser's own HTML report, downloadable from the run page.
       - name: Upload HTML report
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
@@ -53,3 +57,93 @@ jobs:
           name: playwright-report-${{ matrix.browser }}
           path: playwright-report/
           retention-days: 14
+
+      # Raw results, merged with the other browsers' in the next job.
+      - name: Upload blob report
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-report-${{ matrix.browser }}
+          path: blob-report/
+          retention-days: 1
+
+  # Combines the three browsers' results into one HTML report. Runs even when
+  # tests failed: a report of a failed run is the one you most need to read.
+  merge-reports:
+    name: merge reports
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Puts every browser's blob zip into one folder, which is what
+      # merge-reports expects. Their file names differ thanks to BLOB_NAME.
+      - name: Download blob reports
+        uses: actions/download-artifact@v8
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+
+      - name: Merge into one HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+
+      - name: Upload merged HTML report
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-merged
+          path: playwright-report/
+          retention-days: 14
+
+      # Packages the merged report for the deploy job. Only on main: pull
+      # request runs keep their report as an artifact but don't publish it.
+      - name: Package report for GitHub Pages
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: playwright-report/
+
+  # Publishes the merged report to GitHub Pages. Each deploy replaces the
+  # previous one, so the site always shows the latest run on main.
+  deploy-report:
+    name: publish report
+    needs: merge-reports
+    if: ${{ !cancelled() && needs.merge-reports.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    # Only the deploy job gets permission to publish to Pages.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # One deploy at a time. A newer run waits instead of cancelling one that
+    # is halfway through publishing.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/configure-pages@v6
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Add report link to the run summary
+        env:
+          REPORT_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          {
+            echo "## Playwright report"
+            echo ""
+            echo "Merged report for all browsers: $REPORT_URL"
+          } >> "$GITHUB_STEP_SUMMARY"

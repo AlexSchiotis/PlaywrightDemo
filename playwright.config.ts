@@ -41,9 +41,17 @@ export default defineConfig({
   // Reporters: 'list' prints results to the terminal; 'html' writes a
   // browsable report to playwright-report/ (open it with `npm run report`).
   // open: 'never' stops the report from popping up in a browser on its own.
+  //
+  // On CI each browser runs in its own job, so each job also writes a
+  // 'blob' report (raw results). A later job merges the three blobs into
+  // one HTML report for GitHub Pages. BLOB_NAME (set per job in the
+  // workflow) keeps the file names apart so they don't overwrite each other.
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
+    ...(process.env.CI
+      ? [['blob', { fileName: `report-${process.env.BLOB_NAME ?? 'ci'}.zip` }] as const]
+      : []),
   ],
 
   // Where screenshots, videos and traces from test runs are written.
