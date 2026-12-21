@@ -2,8 +2,6 @@ import { test, expect } from '../../fixtures/test.js';
 import { loggedOutState } from '../../config/auth.js';
 import { messages } from '../../data/testData.js';
 
-// These tests are about the login form itself, so they start logged out
-// instead of from the saved session.
 test.use({ storageState: loggedOutState });
 
 test.describe('Login', () => {

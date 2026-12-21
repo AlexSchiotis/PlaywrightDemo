@@ -1,9 +1,6 @@
 import { test, expect } from '../../fixtures/test.js';
 import { messages, sessionCookieName } from '../../data/testData.js';
 
-// These tests start from the saved session and test what happens to it.
-// Each test gets its own copy, so logging out or deleting cookies in one
-// test never affects another. Locked-out users: see locked-out.spec.js.
 test.describe('Session', () => {
   test('saved session contains the session cookie', async ({ authFlow }) => {
     expect(await authFlow.getSessionCookie()).toBeDefined();

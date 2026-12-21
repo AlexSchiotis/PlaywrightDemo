@@ -10,16 +10,6 @@ import {
 import { AuthFlow } from '../flows/AuthFlow.js';
 import { CheckoutFlow } from '../flows/CheckoutFlow.js';
 
-/**
- * Playwright's test function, extended so each test can ask for page
- * objects and flows by name:
- *
- *   test('...', async ({ authFlow, inventoryPage }) => { ... });
- *
- * Each one is created fresh for every test, and only if the test uses it.
- * Import { test, expect } from this file in every spec instead of from
- * '@playwright/test'.
- */
 export const test = base.extend({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));

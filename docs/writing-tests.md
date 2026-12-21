@@ -22,7 +22,6 @@ and paste the full contents of your `.env` into it.
 | `npm run test:auth` | `tests/auth` only |
 | `npm run test:access-control` | `tests/access-control` only |
 | `npm run test:checkout` | `tests/checkout` only |
-| `npm run test:resilience` | `tests/resilience` only |
 | `npm run test:headed` | All tests with the browser window visible |
 | `npm run test:ui` | Playwright's interactive UI mode |
 | `npm run report` | Opens the last HTML report |
@@ -42,10 +41,9 @@ tests/
   auth/                  Login and logout
   access-control/        Pages that need a login, and per-user restrictions
   checkout/              Cart and checkout flow
-  resilience/            Users with broken or slow behaviour (problem_user, performance_glitch_user, error_user)
 docs/                    Project documentation
 .github/workflows/       CI: runs each browser as its own job and uploads the HTML report
-playwright.config.ts     Runner and browser configuration
+playwright.config.js     Runner and browser configuration
 ```
 
 ## Authentication (saved sessions)
@@ -86,5 +84,5 @@ Rules of thumb:
 
 ## Test users
 
-saucedemo lists its users on the login page. They all use the password `secret_sauce`:
+saucedemo lists its users on the login page. They all share the password shown on that page:
 `standard_user`, `locked_out_user`, `problem_user`, `performance_glitch_user`, `error_user`, `visual_user`.

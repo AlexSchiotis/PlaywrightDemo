@@ -1,8 +1,3 @@
-/**
- * Non-sensitive test data: product names, form input and expected messages.
- * Anything secret belongs in .env and config/credentials.js instead.
- */
-
 export const products = {
   backpack: 'Sauce Labs Backpack',
   bikeLight: 'Sauce Labs Bike Light',
@@ -12,11 +7,7 @@ export const products = {
   redTShirt: 'Test.allTheThings() T-Shirt (Red)',
 };
 
-/**
- * Every product in the shop, as a list. Parameterized tests loop over this.
- * tests/checkout/purchase-flow.spec.js checks it still matches the live
- * inventory, so it cannot silently go out of date.
- */
+// Checked against the live shop by the first test in purchase-flow.spec.js.
 export const allProducts = Object.values(products);
 
 export const customer = {
@@ -25,7 +16,6 @@ export const customer = {
   postalCode: '12345',
 };
 
-/** Values of the product sort dropdown on the inventory page. */
 export const sortOptions = {
   nameAsc: 'az',
   nameDesc: 'za',
@@ -42,14 +32,10 @@ export const messages = {
   lastNameRequired: 'Error: Last Name is required',
   postalCodeRequired: 'Error: Postal Code is required',
   orderComplete: 'Thank you for your order!',
-  /** Shown on the login page after trying to open a protected page logged out. */
   notLoggedIn: (path) => `Epic sadface: You can only access '${path}' when you are logged in.`,
 };
 
-/**
- * Pages that need a login. `url` is what to open; `path` is how the
- * site names the page in its error message (without the query string).
- */
+// `path` is how the error message names the page (without the query string).
 export const protectedPages = [
   { name: 'products', url: '/inventory.html', path: '/inventory.html' },
   { name: 'product detail', url: '/inventory-item.html?id=4', path: '/inventory-item.html' },
@@ -59,5 +45,4 @@ export const protectedPages = [
   { name: 'checkout complete', url: '/checkout-complete.html', path: '/checkout-complete.html' },
 ];
 
-/** Name of the cookie saucedemo uses to remember who is logged in. */
 export const sessionCookieName = 'session-username';

@@ -2,20 +2,17 @@ import { test, expect } from '../../fixtures/test.js';
 import { allProducts, customer, messages } from '../../data/testData.js';
 
 test.describe('Purchase flow', () => {
-  // Guard for the loop below: the loop can only use a list written in
-  // testData.js, so this checks that list against the real shop.
+  // The loop below can only use the static product list, so check it against the live shop.
   test('product list in testData matches the live inventory', async ({ authFlow, inventoryPage }) => {
     await authFlow.openInventoryLoggedIn();
 
     const liveNames = await inventoryPage.getItemNames();
 
-    expect(
-      [...liveNames].sort(),
-      'allProducts in data/testData.js is out of date with the shop',
-    ).toEqual([...allProducts].sort());
+    expect([...liveNames].sort(), 'allProducts in data/testData.js is out of date').toEqual(
+      [...allProducts].sort(),
+    );
   });
 
-  // One test per product, each with its own name in the report.
   for (const product of allProducts) {
     test(`purchase: ${product}`, async ({
       authFlow,
@@ -25,7 +22,7 @@ test.describe('Purchase flow', () => {
       checkoutOverviewPage,
       checkoutCompletePage,
     }) => {
-      await test.step('open the products page (saved session)', async () => {
+      await test.step('open the products page', async () => {
         await authFlow.openInventoryLoggedIn();
       });
 

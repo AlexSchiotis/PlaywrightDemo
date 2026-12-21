@@ -2,11 +2,8 @@ import { test, expect } from '../../fixtures/test.js';
 import { loggedOutState } from '../../config/auth.js';
 import { messages } from '../../data/testData.js';
 
-// These tests use the login form, so they start logged out.
 test.use({ storageState: loggedOutState });
 
-// These tests type values into the form directly on purpose: what is being
-// tested is the form's validation, not logging in as a particular user.
 test.describe('Login errors', () => {
   test.beforeEach(async ({ loginPage }) => {
     await loginPage.open();

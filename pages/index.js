@@ -1,4 +1,3 @@
-// Single import point for all page objects.
 export { BasePage } from './BasePage.js';
 export { Header } from './components/Header.js';
 export { LoginPage } from './LoginPage.js';

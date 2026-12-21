@@ -12,7 +12,6 @@
     "test:auth": "playwright test tests/auth",
     "test:access-control": "playwright test tests/access-control",
     "test:checkout": "playwright test tests/checkout",
-    "test:resilience": "playwright test tests/resilience",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report"
