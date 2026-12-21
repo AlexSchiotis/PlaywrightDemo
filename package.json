@@ -16,9 +16,11 @@
     "test:checkout": "playwright test tests/checkout",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:a11y": "playwright test tests/accessibility"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "dotenv": "^18.0.10"
   }
