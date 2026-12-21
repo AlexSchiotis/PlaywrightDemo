@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { getUser } from '../config/credentials.js';
+import { sessionCookieName } from '../data/testData.js';
 
 /**
  * Login and logout workflows. Tests refer to users by key ('standard',
@@ -48,6 +49,16 @@ export class AuthFlow {
       this.inventoryPage.header.title,
       'Not logged in: the saved session from the setup project is missing or expired',
     ).toHaveText('Products');
+  }
+
+  /**
+   * The session cookie saucedemo uses to remember who is logged in, or
+   * undefined if there is none.
+   * @returns {Promise<import('@playwright/test').Cookie | undefined>}
+   */
+  async getSessionCookie() {
+    const cookies = await this.loginPage.page.context().cookies();
+    return cookies.find((c) => c.name === sessionCookieName);
   }
 
   /**
