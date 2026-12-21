@@ -16,8 +16,10 @@ export class BasePage {
     this.path = path;
   }
 
+  // Don't wait for "load": the live site sometimes leaves an image or script hanging long after
+  // the page is usable. Callers check for the content they need instead.
   async open() {
-    await this.page.goto(this.path);
+    await this.page.goto(this.path, { waitUntil: 'domcontentloaded' });
   }
 
   itemCardByName(items, name) {

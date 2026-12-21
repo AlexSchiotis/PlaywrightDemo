@@ -10,7 +10,7 @@ test.describe('Protected pages without login', () => {
     const tag = name === 'products' ? '@smoke' : '@regression';
 
     test(`${name} page redirects to login`, { tag }, async ({ page, loginPage }) => {
-      await page.goto(url);
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
 
       await expect(page).toHaveURL(/saucedemo\.com\/$/);
       await expect(loginPage.errorMessage).toHaveText(messages.notLoggedIn(path));

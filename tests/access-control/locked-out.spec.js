@@ -18,7 +18,7 @@ test.describe('Locked-out account', { tag: '@regression' }, () => {
 
   for (const { name, url, path } of protectedPages) {
     test(`is refused the ${name} page`, async ({ loginPage, page }) => {
-      await page.goto(url);
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
 
       await expect(page).toHaveURL(/saucedemo\.com\/$/);
       await expect(loginPage.errorMessage).toHaveText(messages.notLoggedIn(path));
