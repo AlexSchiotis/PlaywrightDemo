@@ -14,7 +14,7 @@ const missingFieldCases = [
 test.describe('Checkout form validation', () => {
   // Every test starts on the empty checkout form with one product in the cart.
   test.beforeEach(async ({ authFlow, inventoryPage, cartPage, checkoutInfoPage }) => {
-    await authFlow.loginAndWaitForInventory('standard');
+    await authFlow.openInventoryLoggedIn();
     await inventoryPage.addToCart(products.backpack);
     await inventoryPage.header.openCart();
     await cartPage.checkout();

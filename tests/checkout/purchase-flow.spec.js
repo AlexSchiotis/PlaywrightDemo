@@ -5,7 +5,7 @@ test.describe('Purchase flow', () => {
   // Guard for the loop below: the loop can only use a list written in
   // testData.js, so this checks that list against the real shop.
   test('product list in testData matches the live inventory', async ({ authFlow, inventoryPage }) => {
-    await authFlow.loginAndWaitForInventory('standard');
+    await authFlow.openInventoryLoggedIn();
 
     const liveNames = await inventoryPage.getItemNames();
 
@@ -25,8 +25,8 @@ test.describe('Purchase flow', () => {
       checkoutOverviewPage,
       checkoutCompletePage,
     }) => {
-      await test.step('log in', async () => {
-        await authFlow.loginAndWaitForInventory('standard');
+      await test.step('open the products page (saved session)', async () => {
+        await authFlow.openInventoryLoggedIn();
       });
 
       await test.step('add the product to the cart', async () => {

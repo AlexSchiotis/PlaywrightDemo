@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { getUser } from '../config/credentials.js';
 
 /**
@@ -31,7 +32,32 @@ export class AuthFlow {
     await this.inventoryPage.page.waitForURL(`**${this.inventoryPage.path}`);
   }
 
+  /**
+   * For tests that start from a saved session (storage state): opens the
+   * products page and checks the session worked.
+   *
+   * saucedemo redirects to the login page with JavaScript after the page
+   * loads, so waiting for the URL is not enough. Instead this waits for the
+   * "Products" title. If the saved session is missing or expired, the test
+   * fails here with a clear message, instead of a confusing locator timeout
+   * a few steps later.
+   */
+  async openInventoryLoggedIn() {
+    await this.inventoryPage.open();
+    await expect(
+      this.inventoryPage.header.title,
+      'Not logged in: the saved session from the setup project is missing or expired',
+    ).toHaveText('Products');
+  }
+
+  /**
+   * Logs out through the menu and waits until the login page is showing,
+   * which is where a real user is before doing anything else. Without
+   * this wait, a test that presses back straight away can do it while the
+   * logout is still being processed (seen on WebKit).
+   */
   async logout() {
     await this.inventoryPage.header.logout();
+    await expect(this.loginPage.loginButton).toBeVisible();
   }
 }

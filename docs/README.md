@@ -48,6 +48,22 @@ docs/                    Project documentation
 playwright.config.ts     Runner and browser configuration
 ```
 
+## Authentication (saved sessions)
+
+The `setup` project ([tests/setup/auth.setup.js](../tests/setup/auth.setup.js)) logs in once per run
+through the real form and saves the session to `playwright/.auth/standard.json` (git-ignored).
+The chromium, firefox and webkit projects depend on it, so every test starts already logged in
+as `standard_user`, each in its own fresh browser context with an empty cart.
+
+| A test that… | Does this |
+| --- | --- |
+| needs to be logged in (most tests) | nothing: call `authFlow.openInventoryLoggedIn()` to start |
+| tests the login form or logged-out pages | `test.use({ storageState: loggedOutState })` |
+| needs a different user | add the user to `authenticatedUsers` in [config/auth.js](../config/auth.js), then `test.use({ storageState: storageStatePath('problem') })` |
+
+saucedemo's session cookie expires 10 minutes after login. Setup runs at the start of every run,
+so this only matters if a single run takes longer than that.
+
 ## Writing a test
 
 ```js

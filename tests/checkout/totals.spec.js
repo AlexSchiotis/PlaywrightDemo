@@ -16,7 +16,7 @@ const carts = [
 
 test.describe('Checkout totals', () => {
   test.beforeEach(async ({ authFlow }) => {
-    await authFlow.loginAndWaitForInventory('standard');
+    await authFlow.openInventoryLoggedIn();
   });
 
   test('each price is the same in the inventory, the cart and the summary', async ({

@@ -1,9 +1,19 @@
 import { test, expect } from '../../fixtures/test.js';
+import { loggedOutState } from '../../config/auth.js';
 import { messages, sessionCookieName } from '../../data/testData.js';
 
+// Most tests here start from the saved session and test what happens to it.
+// Each test gets its own copy, so logging out or deleting cookies in one
+// test never affects another.
 test.describe('Session', () => {
+  test('saved session contains the session cookie', async ({ page }) => {
+    const cookieNames = (await page.context().cookies()).map((c) => c.name);
+
+    expect(cookieNames).toContain(sessionCookieName);
+  });
+
   test('back button after logout does not show the products page', async ({ authFlow, loginPage, page }) => {
-    await authFlow.loginAndWaitForInventory('standard');
+    await authFlow.openInventoryLoggedIn();
     await authFlow.logout();
 
     await page.goBack();
@@ -13,17 +23,16 @@ test.describe('Session', () => {
   });
 
   test('logout removes the session cookie', async ({ authFlow, page }) => {
-    await authFlow.loginAndWaitForInventory('standard');
-    const cookieNames = async () => (await page.context().cookies()).map((c) => c.name);
-    expect(await cookieNames()).toContain(sessionCookieName);
+    await authFlow.openInventoryLoggedIn();
 
     await authFlow.logout();
 
-    expect(await cookieNames()).not.toContain(sessionCookieName);
+    const cookieNames = (await page.context().cookies()).map((c) => c.name);
+    expect(cookieNames).not.toContain(sessionCookieName);
   });
 
   test('deleting the session cookie logs the user out', async ({ authFlow, inventoryPage, loginPage, page }) => {
-    await authFlow.loginAndWaitForInventory('standard');
+    await authFlow.openInventoryLoggedIn();
 
     await page.context().clearCookies({ name: sessionCookieName });
     await inventoryPage.page.reload();
@@ -32,13 +41,18 @@ test.describe('Session', () => {
     await expect(loginPage.errorMessage).toHaveText(messages.notLoggedIn('/inventory.html'));
   });
 
-  test('locked out user cannot reach the products page', async ({ authFlow, inventoryPage, loginPage, page }) => {
-    await authFlow.loginAs('lockedOut');
-    await expect(loginPage.errorMessage).toHaveText(messages.lockedOut);
+  test.describe('locked out user', () => {
+    // Logs in through the real form, so starts logged out.
+    test.use({ storageState: loggedOutState });
 
-    await inventoryPage.open();
+    test('cannot reach the products page', async ({ authFlow, inventoryPage, loginPage, page }) => {
+      await authFlow.loginAs('lockedOut');
+      await expect(loginPage.errorMessage).toHaveText(messages.lockedOut);
 
-    await expect(page).toHaveURL(/saucedemo\.com\/$/);
-    await expect(loginPage.errorMessage).toHaveText(messages.notLoggedIn('/inventory.html'));
+      await inventoryPage.open();
+
+      await expect(page).toHaveURL(/saucedemo\.com\/$/);
+      await expect(loginPage.errorMessage).toHaveText(messages.notLoggedIn('/inventory.html'));
+    });
   });
 });

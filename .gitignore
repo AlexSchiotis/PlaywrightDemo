@@ -6,3 +6,6 @@ playwright/.cache/
 
 # Local secrets
 .env
+
+# Saved login sessions (contain session cookies)
+playwright/.auth/

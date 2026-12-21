@@ -2,6 +2,7 @@
 // config/credentials.js can read the test users and password.
 import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
+import { storageStatePath } from './config/auth.js';
 
 /**
  * Playwright configuration for saucedemo.com.
@@ -76,20 +77,35 @@ export default defineConfig({
     navigationTimeout: 15_000,
   },
 
-  // One project per browser engine. Each project runs the whole suite.
-  // devices[...] presets set viewport, user agent and device scale factor.
   projects: [
+    // Logs in once through the real form and saves the session to
+    // playwright/.auth/. Runs only *.setup.js files, which the browser
+    // projects below never pick up (their default match is *.spec.js).
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.js/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    // One project per browser engine. Each runs the whole suite, after
+    // setup has finished, and every test starts from the saved session.
+    // Specs that must start logged out override this with
+    // test.use({ storageState: loggedOutState }).
+    // devices[...] presets set viewport, user agent and device scale factor.
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], storageState: storageStatePath('standard') },
+      dependencies: ['setup'],
     },
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: { ...devices['Desktop Firefox'], storageState: storageStatePath('standard') },
+      dependencies: ['setup'],
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: { ...devices['Desktop Safari'], storageState: storageStatePath('standard') },
+      dependencies: ['setup'],
     },
   ],
 });
