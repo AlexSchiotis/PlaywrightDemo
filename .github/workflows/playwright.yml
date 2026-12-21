@@ -98,6 +98,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: playwright-report/
+          # One name per attempt, so a re-run doesn't leave two artifacts for the deploy to choose from.
+          name: github-pages-${{ github.run_attempt }}
 
   deploy-report:
     name: publish report
@@ -119,6 +121,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
       - name: Add report link to the run summary
         env:
