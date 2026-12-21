@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {
   LoginPage,
   InventoryPage,
+  InventoryItemPage,
   CartPage,
   CheckoutInfoPage,
   CheckoutOverviewPage,
@@ -30,6 +31,9 @@ export const test = base.extend({
   },
   inventoryPage: async ({ page }, use) => {
     await use(new InventoryPage(page));
+  },
+  inventoryItemPage: async ({ page }, use) => {
+    await use(new InventoryItemPage(page));
   },
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));

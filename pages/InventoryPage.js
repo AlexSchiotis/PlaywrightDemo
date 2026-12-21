@@ -9,6 +9,7 @@ export class InventoryPage extends BasePage {
     this.items = page.getByTestId('inventory-item');
     this.itemNames = page.getByTestId('inventory-item-name');
     this.itemPrices = page.getByTestId('inventory-item-price');
+    this.itemImages = this.items.getByRole('img');
     this.sortDropdown = page.getByTestId('product-sort-container');
   }
 
@@ -42,6 +43,11 @@ export class InventoryPage extends BasePage {
     await this.sortDropdown.waitFor();
     const texts = await this.itemPrices.allTextContents();
     return texts.map(parsePrice);
+  }
+
+  async getItemImageSources() {
+    await this.sortDropdown.waitFor();
+    return this.itemImages.evaluateAll((images) => images.map((image) => image.getAttribute('src')));
   }
 
   // Name and price of each product, in the order shown.

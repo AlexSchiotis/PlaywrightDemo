@@ -26,9 +26,9 @@ where its results can't be trusted. For how to write tests in this project, see
   actually shown.
 - **Accessibility:** an automated WCAG 2.1 and 2.2 AA scan of the login, products, cart,
   checkout and confirmation pages.
+- **Slow and faulty accounts:** a full purchase with the slow test account, and what the faulty
+  account breaks (see [Deliberately broken test accounts](#deliberately-broken-test-accounts)).
 - **Cross-browser:** every test runs on all three browser engines.
-
-**Planned, not yet written:** the deliberately broken test accounts (slow and faulty users).
 
 ### Deliberately excluded
 
@@ -52,8 +52,9 @@ The most expensive failures are tested first and most thoroughly:
    the required details, is a legal and trust problem. Each protected page has its own test.
 3. **Authentication.** It has a high impact but little logic, so a small set of tests covers it.
 4. **Validation.** Missing details produce bad orders, but they are easy to spot and fix.
-5. **Accessibility, browsing, resilience.** These matter but cost less when they fail. Each key
-   page gets one automated accessibility scan, each sort option one test; resilience is planned next.
+5. **Accessibility, browsing, resilience.** These matter but cost less when they fail, so each
+   gets a light layer: one accessibility scan per key page, one test per sort option, and one
+   test per fault of the deliberately broken accounts.
 
 Within each area, a test is one scenario with its own name. When a test fails, the report shows
 which product, page or field is affected without anyone having to read the test's code.
@@ -82,6 +83,34 @@ Severity is judged as if this were a real shop:
 | [#6](https://github.com/AlexSchiotis/qa-automation-playwright/issues/6) | A refused (locked-out) login still creates a session cookie, though access stays refused | Low | `access-control/locked-out.spec.js` |
 | [#7](https://github.com/AlexSchiotis/qa-automation-playwright/issues/7) | On WebKit, after a page is opened directly, the side menu sometimes reports itself open while it is hidden | Low | Not detected: the tests work around it (see [Known limitations](#known-limitations)) |
 
+## Deliberately broken test accounts
+
+Sauce Labs provides test accounts that misbehave on purpose. They aren't defects, so they're
+not in the issues table, but they show whether the tests cope with a slow or faulty shop.
+
+**`performance_glitch_user` (slow).** The page freezes for about 5 seconds when logging in,
+sorting, and going back to the products page after an order. A single click can take over 8
+seconds on Firefox. `resilience/slow-account.spec.js` buys a product with this account using only
+Playwright's built-in waiting, never a fixed sleep. That file alone allows 20 seconds per action
+and per check, against the usual 10 and 5, so a slow page anywhere else still fails the run.
+With the usual limits, the same test fails.
+
+**`problem_user` (faulty).** Checked on all three browsers:
+
+| What breaks | What happens |
+| --- | --- |
+| Product images | Every product shows the same placeholder image |
+| Sorting | Choosing a sort order does nothing |
+| Adding to the cart | Does nothing for Bolt T-Shirt, Fleece Jacket and the red T-shirt |
+| Removing on the products page | Does nothing |
+| Product links | Each opens the next product's page; Fleece Jacket opens "ITEM NOT FOUND" |
+| Customer details form | Typing a last name overwrites the first name and leaves the last name empty, so checkout stops at "Last Name is required" |
+
+The last row means this account can't buy anything. `resilience/problem-user.spec.js` has one
+test per row. Each describes the correct behaviour and is marked `test.fail()`, like the issues
+above. If Sauce Labs changes the account, a test passes unexpectedly and the run goes red, so
+this table can't quietly go out of date.
+
 ## Running the tests
 
 ### Locally
@@ -97,7 +126,7 @@ npm test                # all tests, all browsers
 | --- | --- |
 | `npm run test:smoke` | The smoke tests only, about a minute |
 | `npm run test:regression` | Everything except the smoke tests |
-| `npm run test:auth` (also `:access-control`, `:checkout`, `:inventory`, `:a11y`) | One risk area |
+| `npm run test:auth` (also `:access-control`, `:checkout`, `:inventory`, `:a11y`, `:resilience`) | One risk area |
 | `npm run test:chromium` (also `:firefox`, `:webkit`) | One browser |
 | `npm run test:ui` | Playwright's interactive mode, for debugging |
 | `npm run report` | Opens the last HTML report |
