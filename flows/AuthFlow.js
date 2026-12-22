@@ -1,6 +1,13 @@
 import { expect } from '@playwright/test';
-import { getUser } from '../config/credentials.js';
-import { sessionCookieName } from '../data/testData.js';
+import { users, password, sessionCookieName } from '../data/testData.js';
+
+function usernameFor(userKey) {
+  const username = users[userKey];
+  if (!username) {
+    throw new Error(`Unknown user "${userKey}". Known users: ${Object.keys(users).join(', ')}`);
+  }
+  return username;
+}
 
 export class AuthFlow {
   constructor(loginPage, inventoryPage) {
@@ -9,9 +16,8 @@ export class AuthFlow {
   }
 
   async loginAs(userKey) {
-    const { username, password } = getUser(userKey);
     await this.loginPage.open();
-    await this.loginPage.login(username, password);
+    await this.loginPage.login(usernameFor(userKey), password);
   }
 
   async loginAndWaitForInventory(userKey) {
@@ -30,11 +36,10 @@ export class AuthFlow {
 
   // Writes the session cookie by hand, skipping the login form and the password.
   async forgeSessionCookie(userKey) {
-    const { username } = getUser(userKey);
     await this.loginPage.open();
     await this.loginPage.page
       .context()
-      .addCookies([{ name: sessionCookieName, value: username, url: this.loginPage.page.url() }]);
+      .addCookies([{ name: sessionCookieName, value: usernameFor(userKey), url: this.loginPage.page.url() }]);
   }
 
   async getSessionCookie() {

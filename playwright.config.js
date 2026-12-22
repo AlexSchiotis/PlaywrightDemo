@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
 import { storageStatePath } from './config/auth.js';
 

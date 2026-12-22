@@ -118,7 +118,6 @@ this table can't quietly go out of date.
 ```bash
 npm install
 npx playwright install
-cp .env.example .env    # then fill in the test users and password
 npm test                # all tests, all browsers
 ```
 
@@ -153,7 +152,8 @@ to tag still runs.
 - Full runs on `main` (nightly or by hand) publish the merged report to the URL at the top of
   this page and link it in the run's summary. Smoke runs don't, so the public report always
   covers the whole suite.
-- Test credentials come from a repository secret named `ENV_FILE`. They are never in the code.
+- The test credentials are published on the site's login page, so they live in the test data;
+  real credentials would come from the environment.
 
 ### How tags combine with browsers
 

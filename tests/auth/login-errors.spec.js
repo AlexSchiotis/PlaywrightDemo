@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/test.js';
 import { loggedOutState } from '../../config/auth.js';
-import { messages } from '../../data/testData.js';
+import { messages, users } from '../../data/testData.js';
 
 test.use({ storageState: loggedOutState });
 
@@ -16,13 +16,13 @@ test.describe('Login errors', { tag: '@regression' }, () => {
   });
 
   test('empty password shows an error', async ({ loginPage }) => {
-    await loginPage.login('standard_user', '');
+    await loginPage.login(users.standard, '');
 
     await expect(loginPage.errorMessage).toHaveText(messages.passwordRequired);
   });
 
   test('wrong password shows an error', async ({ loginPage }) => {
-    await loginPage.login('standard_user', 'wrong_password');
+    await loginPage.login(users.standard, 'wrong_password');
 
     await expect(loginPage.errorMessage).toHaveText(messages.wrongCredentials);
   });

@@ -1,3 +1,15 @@
+// The test accounts and password are published on the saucedemo.com login page.
+export const users = {
+  standard: 'standard_user',
+  lockedOut: 'locked_out_user',
+  problem: 'problem_user',
+  performanceGlitch: 'performance_glitch_user',
+  error: 'error_user',
+  visual: 'visual_user',
+};
+
+export const password = 'secret_sauce';
+
 export const products = {
   backpack: 'Sauce Labs Backpack',
   bikeLight: 'Sauce Labs Bike Light',

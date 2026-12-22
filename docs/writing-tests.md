@@ -7,11 +7,7 @@ End-to-end tests for https://www.saucedemo.com, run on Chromium, Firefox and Web
 ```bash
 npm install
 npx playwright install
-cp .env.example .env    # then fill in the values
 ```
-
-For CI, add a repository secret named `ENV_FILE` (Settings → Secrets and variables → Actions)
-and paste the full contents of your `.env` into it.
 
 ## Running
 
@@ -29,10 +25,7 @@ and paste the full contents of your `.env` into it.
 ## Layout
 
 ```
-.env                     Secrets: usernames, password, base URL (git-ignored)
-.env.example             Template for .env, committed
-config/credentials.js    The only code that reads secrets: getUser('standard')
-data/testData.js         Non-secret test data: product names, customer info, expected messages
+data/testData.js         Test data: users, product names, customer info, expected messages
 pages/                   One class per screen: locators plus that screen's actions
   components/Header.js   Header and side menu shared by logged-in pages
 flows/                   Multi-page workflows built from page objects (login, checkout)
@@ -77,7 +70,7 @@ test('standard user can buy a backpack', async ({ authFlow, checkoutFlow, checko
 
 Rules of thumb:
 - Tests do the assertions; page objects and flows do not.
-- Tests refer to users by key (`'standard'`, `'lockedOut'`) and never contain credentials.
+- Tests refer to users by key (`'standard'`, `'lockedOut'`); the usernames are in `data/testData.js`.
 - Prefer retrying assertions on locators (`expect(locator).toHaveText(...)`) over reading
   values with `getItemNames()` and comparing them, since the retrying form waits for the page.
 - A new screen gets a new class in `pages/`, an export in `pages/index.js` and a fixture in `fixtures/test.js`.
