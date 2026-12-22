@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { BasePage, parsePrice } from './BasePage.js';
 import { Header } from './components/Header.js';
 
@@ -24,8 +25,15 @@ export class CartPage extends BasePage {
     await this.itemByName(name).getByRole('button', { name: 'Remove' }).click();
   }
 
+  // On Firefox a click right after the cart opens is sometimes ignored, so click again if the
+  // page hasn't moved on. Never clicks once it has; still fails if Checkout really doesn't work.
   async checkout() {
-    await this.checkoutButton.click();
+    const onCart = /\/cart\.html$/;
+    await expect(async () => {
+      if (!onCart.test(this.page.url())) return;
+      await this.checkoutButton.click({ timeout: 2_000 });
+      await expect(this.page).not.toHaveURL(onCart, { timeout: 2_000 });
+    }).toPass({ timeout: 10_000 });
   }
 
   async continueShopping() {

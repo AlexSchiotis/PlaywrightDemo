@@ -201,12 +201,13 @@ Testing a public demo app limits what a passing run can prove:
   Sauce Labs. The `test.fail()` markers will most likely stay.
 - **Sessions expire after 10 minutes.** The suite logs in once per run and reuses that session,
   so a single run longer than 10 minutes would start failing partway through.
-- **Two workarounds retry a single action.** These are deliberate exceptions to the retry note
+- **Three workarounds retry a single action.** These are deliberate exceptions to the retry note
   above. Each one is documented where it's used:
   - The side menu is reopened if it reports itself open while hidden (WebKit) or ignores a
     click (Firefox).
   - A checkout field is typed into again if the form clears it right after appearing (WebKit).
-  Both problems only happen within milliseconds of a page opening, faster than a person could
+  - **Checkout** on the cart page is clicked again if the first click is ignored (Firefox).
+  These problems only happen within milliseconds of a page opening, faster than a person could
   act, but it does mean the suite can't detect them.
 - **WebKit is not Safari.** Playwright's WebKit build behaves like Safari for most purposes, but
   it isn't the browser customers use.
