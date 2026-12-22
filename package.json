@@ -19,7 +19,8 @@
     "report": "playwright show-report",
     "test:a11y": "playwright test tests/accessibility",
     "test:inventory": "playwright test tests/inventory",
-    "test:resilience": "playwright test tests/resilience"
+    "test:resilience": "playwright test tests/resilience",
+    "test:record": "node scripts/record-run.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

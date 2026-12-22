@@ -1,5 +1,7 @@
 # Test strategy: saucedemo.com
 
+[![Playwright Tests](https://github.com/AlexSchiotis/qa-automation-playwright/actions/workflows/playwright.yml/badge.svg)](https://github.com/AlexSchiotis/qa-automation-playwright/actions/workflows/playwright.yml)
+
 End-to-end tests for [saucedemo.com](https://www.saucedemo.com), Sauce Labs' public demo shop,
 written with Playwright and JavaScript. They run on Chromium, Firefox and WebKit.
 
@@ -8,6 +10,8 @@ where its results can't be trusted. For which tests cover which risk, see
 [docs/test-plan.md](docs/test-plan.md). For how to add a test, see [Adding a test](#adding-a-test).
 
 **Latest report:** https://alexschiotis.github.io/qa-automation-playwright/ (updated by every full run on `main`: nightly, or started by hand)
+
+**Last recorded run:** [docs/last-run.md](docs/last-run.md), written by `npm run test:record`
 
 ## Scope
 
@@ -128,6 +132,7 @@ npm test                # all tests, all browsers
 | `npm run test:chromium` (also `:firefox`, `:webkit`) | One browser |
 | `npm run test:ui` | Playwright's interactive mode, for debugging |
 | `npm run report` | Opens the last HTML report |
+| `npm run test:record` | The full suite, then writes the results to `docs/last-run.md` |
 
 ### In CI
 

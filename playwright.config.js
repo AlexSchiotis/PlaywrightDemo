@@ -16,6 +16,8 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
+    // Read by scripts/record-run.js to write docs/last-run.md.
+    ['json', { outputFile: 'test-results/results.json' }],
     ...(isCI ? [['blob', { fileName: `report-${process.env.BLOB_NAME ?? 'ci'}.zip` }]] : []),
   ],
   outputDir: 'test-results',
