@@ -58,7 +58,7 @@ lines.push(`| Scope | ${scope ? `Only: \`${scope}\`` : 'Full suite'} |`);
 lines.push(`| Duration | ${minutes} minutes |`);
 lines.push(`| Tests | ${inBrowsers.length / browsers.length} tests × ${browsers.length} browsers = ${inBrowsers.length}, plus the login setup |`);
 lines.push('');
-lines.push('| Browser | Passed | Failed as expected (known defects) | Flaky | Failed | Skipped |');
+lines.push('| Browser | Passed | Failed as expected | Flaky | Failed | Skipped |');
 lines.push('| --- | --- | --- | --- | --- | --- |');
 for (const b of [...browsers, 'total']) {
   const list = b === 'total' ? inBrowsers : inBrowsers.filter((t) => t.browser === b);
