@@ -4,9 +4,8 @@ End-to-end tests for [saucedemo.com](https://www.saucedemo.com), Sauce Labs' pub
 written with Playwright and JavaScript. They run on Chromium, Firefox and WebKit.
 
 This document explains what the suite tests and why, what it leaves out, what it found, and
-where its results can't be trusted. For how to write tests in this project, see
-[docs/writing-tests.md](docs/writing-tests.md). For which tests cover which risk, see
-[docs/test-plan.md](docs/test-plan.md).
+where its results can't be trusted. For which tests cover which risk, see
+[docs/test-plan.md](docs/test-plan.md). For how to add a test, see [Adding a test](#adding-a-test).
 
 **Latest report:** https://alexschiotis.github.io/qa-automation-playwright/ (updated by every full run on `main`: nightly, or started by hand)
 
@@ -169,6 +168,24 @@ rather than fix it.** They exist to survive infrastructure errors, such as a net
 reaching the public demo site or a slow CI runner, not to rescue bad tests. A test that passes
 only on retry is marked "flaky" in the report. It should be treated as a bug, in the test or in
 the app, and not counted as a pass.
+
+## Adding a test
+
+```
+data/testData.js     Users, products, customer details, expected messages
+pages/               One class per screen: its locators and actions (shared header in components/)
+flows/               Steps that span several pages: logging in, checking out
+fixtures/test.js     Gives each test its page objects and flows
+tests/<area>/        The specs, one folder per risk area
+```
+
+- Import `test` and `expect` from `fixtures/test.js`, not from `@playwright/test`.
+- Selectors live only in `pages/`. A new screen gets a class there, an export in
+  `pages/index.js` and a fixture in `fixtures/test.js`.
+- Every test starts logged in as `standard_user`: the `setup` project logs in once per run and
+  saves the session. Start with `authFlow.openInventoryLoggedIn()`. To start logged out instead,
+  add `test.use({ storageState: loggedOutState })`.
+- Tag each test `@smoke` or `@regression`.
 
 ## Known limitations
 
